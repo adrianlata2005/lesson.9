@@ -38,7 +38,7 @@ def test_apartment_from_dict():
     assert apartment.name == data["name"]
     assert apartment.location == data["location"]
     assert apartment.area_m2 == data["area_m2"]
-    assert len(apartment.rooms) == len(data["rooms"])
+    assert len(apartment.rooms) is len(data["rooms"])
 
     data["area_m2"] = "25m2"  # Invalid field
     with pytest.raises(ValidationError):
